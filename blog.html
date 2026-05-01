@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Blog – TechNova Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root{--navy:#0A0F2C;--blue:#1557FF;--cyan:#00D4FF;--white:#ffffff;--gray:#8892A4;--card-bg:#111638}
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+  body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--white);overflow-x:hidden}
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 5%;background:rgba(10,15,44,0.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.06)}
+  .logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.4rem;color:var(--white);text-decoration:none}.logo span{color:var(--cyan)}
+  .nav-links{display:flex;gap:2rem;list-style:none}
+  .nav-links a{color:rgba(255,255,255,0.75);text-decoration:none;font-size:0.9rem;font-weight:500;transition:color 0.2s}
+  .nav-links a:hover,.nav-links a.active{color:var(--cyan)}
+  .nav-cta{background:var(--blue);color:var(--white);padding:0.55rem 1.4rem;border-radius:6px;text-decoration:none;font-size:0.88rem;font-weight:600}.nav-cta:hover{background:var(--cyan);color:var(--navy)}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}.hamburger span{width:24px;height:2px;background:var(--white);border-radius:2px}
+  .page-hero{padding:10rem 5% 5rem;text-align:center;position:relative;overflow:hidden}
+  .page-hero::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(21,87,255,0.18) 0%,transparent 70%);border-radius:50%}
+  .page-hero-tag{font-size:0.78rem;color:var(--cyan);letter-spacing:0.12em;text-transform:uppercase;font-weight:600;margin-bottom:1rem}
+  .page-hero h1{font-family:'Syne',sans-serif;font-size:clamp(2.2rem,4vw,3.2rem);font-weight:800;margin-bottom:1.2rem;position:relative}
+  .page-hero h1 span{color:var(--cyan)}
+  .page-hero p{color:var(--gray);font-size:1rem;max-width:560px;margin:0 auto;line-height:1.7;position:relative}
+  .breadcrumb{display:flex;justify-content:center;gap:0.5rem;font-size:0.82rem;color:var(--gray);margin-top:1.5rem;position:relative}
+  .breadcrumb a{color:var(--cyan);text-decoration:none}
+  section{padding:5rem 5%}
+  .section-tag{font-size:0.78rem;color:var(--cyan);letter-spacing:0.12em;text-transform:uppercase;font-weight:600;margin-bottom:1rem}
+  .section-title{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3vw,2.4rem);font-weight:800;line-height:1.2;margin-bottom:1rem}
+
+  /* FEATURED */
+  .featured-card{background:var(--card-bg);border:1px solid rgba(255,255,255,0.07);border-radius:20px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;margin-top:3rem;transition:border-color 0.3s}
+  .featured-card:hover{border-color:rgba(0,212,255,0.3)}
+  .featured-thumb{background:linear-gradient(135deg,#1557FF,#00D4FF);display:flex;align-items:center;justify-content:center;font-size:6rem;min-height:320px}
+  .featured-info{padding:3rem}
+  .blog-cat{display:inline-block;background:rgba(21,87,255,0.2);border:1px solid rgba(21,87,255,0.3);color:var(--cyan);padding:0.3rem 0.9rem;border-radius:50px;font-size:0.75rem;font-weight:600;margin-bottom:1rem}
+  .featured-info h2{font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;line-height:1.3;margin-bottom:1rem}
+  .featured-info p{color:var(--gray);font-size:0.9rem;line-height:1.7;margin-bottom:1.5rem}
+  .blog-meta{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem}
+  .meta-author{display:flex;align-items:center;gap:0.5rem}
+  .mini-avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--cyan));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:0.65rem}
+  .meta-name{font-size:0.82rem;font-weight:500}
+  .meta-sep{color:var(--gray);font-size:0.8rem}
+  .meta-date{color:var(--gray);font-size:0.82rem}
+  .read-more{display:inline-flex;align-items:center;gap:0.4rem;color:var(--cyan);font-size:0.88rem;font-weight:600;text-decoration:none;transition:gap 0.2s}
+  .read-more:hover{gap:0.8rem}
+
+  /* FILTER */
+  .filter-wrap{display:flex;gap:0.8rem;flex-wrap:wrap;justify-content:center;margin:2.5rem 0 3rem}
+  .filter-btn{background:var(--card-bg);border:1px solid rgba(255,255,255,0.1);color:var(--gray);padding:0.6rem 1.4rem;border-radius:50px;font-size:0.88rem;font-weight:500;cursor:pointer;transition:all 0.2s}
+  .filter-btn:hover,.filter-btn.active{background:var(--blue);border-color:var(--blue);color:var(--white)}
+
+  /* BLOG GRID */
+  .blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem}
+  .blog-card{background:var(--card-bg);border:1px solid rgba(255,255,255,0.07);border-radius:16px;overflow:hidden;transition:transform 0.3s,border-color 0.3s}
+  .blog-card:hover{transform:translateY(-5px);border-color:rgba(0,212,255,0.25)}
+  .blog-thumb{height:180px;display:flex;align-items:center;justify-content:center;font-size:3.5rem}
+  .bt1{background:linear-gradient(135deg,rgba(21,87,255,0.4),rgba(0,212,255,0.2))}
+  .bt2{background:linear-gradient(135deg,rgba(139,92,246,0.4),rgba(21,87,255,0.2))}
+  .bt3{background:linear-gradient(135deg,rgba(16,185,129,0.4),rgba(0,212,255,0.2))}
+  .bt4{background:linear-gradient(135deg,rgba(245,158,11,0.4),rgba(239,68,68,0.2))}
+  .bt5{background:linear-gradient(135deg,rgba(239,68,68,0.4),rgba(139,92,246,0.2))}
+  .bt6{background:linear-gradient(135deg,rgba(0,212,255,0.4),rgba(16,185,129,0.2))}
+  .blog-content{padding:1.5rem}
+  .blog-content h3{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;line-height:1.4;margin:0.6rem 0 0.7rem}
+  .blog-content p{color:var(--gray);font-size:0.85rem;line-height:1.6;margin-bottom:1.2rem}
+  .blog-footer{display:flex;justify-content:space-between;align-items:center}
+  .blog-date{color:var(--gray);font-size:0.78rem}
+  .blog-read{color:var(--cyan);font-size:0.8rem;font-weight:600;text-decoration:none}
+
+  /* NEWSLETTER */
+  .newsletter{background:var(--card-bg);border:1px solid rgba(255,255,255,0.07);border-radius:20px;padding:3rem;text-align:center;max-width:600px;margin:0 auto}
+  .newsletter h3{font-family:'Syne',sans-serif;font-weight:800;font-size:1.4rem;margin-bottom:0.8rem}
+  .newsletter p{color:var(--gray);font-size:0.9rem;margin-bottom:1.8rem}
+  .newsletter-form{display:flex;gap:0.8rem;max-width:440px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+  .newsletter-input{flex:1;min-width:200px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:var(--white);padding:0.8rem 1.2rem;border-radius:8px;font-size:0.9rem;outline:none}
+  .newsletter-input:focus{border-color:var(--cyan)}
+  .newsletter-input::placeholder{color:var(--gray)}
+  .btn-sub{background:var(--blue);color:var(--white);padding:0.8rem 1.8rem;border-radius:8px;border:none;font-size:0.9rem;font-weight:600;cursor:pointer;transition:background 0.2s;white-space:nowrap}
+  .btn-sub:hover{background:var(--cyan);color:var(--navy)}
+
+  .cta-banner{background:linear-gradient(135deg,var(--blue) 0%,#0A2A8A 100%);border-radius:20px;padding:4rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;position:relative;overflow:hidden}
+  .cta-banner::before{content:'';position:absolute;right:-80px;top:-80px;width:300px;height:300px;background:rgba(0,212,255,0.15);border-radius:50%}
+  .cta-text h2{font-family:'Syne',sans-serif;font-size:1.9rem;font-weight:800;margin-bottom:0.5rem}
+  .cta-text p{color:rgba(255,255,255,0.75);font-size:0.95rem}
+  .btn-white{background:var(--white);color:var(--navy);padding:0.9rem 2.2rem;border-radius:8px;text-decoration:none;font-weight:700;font-size:0.95rem;transition:all 0.2s;position:relative;z-index:1;white-space:nowrap}
+  .btn-white:hover{background:var(--cyan);transform:translateY(-2px)}
+  footer{background:#060B1F;padding:4rem 5% 2rem;border-top:1px solid rgba(255,255,255,0.06);margin-top:5rem}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+  .footer-brand p{color:var(--gray);font-size:0.88rem;line-height:1.7;margin-top:1rem;max-width:260px}
+  .footer-col h4{font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem;margin-bottom:1.2rem}
+  .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:0.7rem}
+  .footer-col a{color:var(--gray);text-decoration:none;font-size:0.87rem;transition:color 0.2s}.footer-col a:hover{color:var(--cyan)}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,0.06);padding-top:2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+  .footer-bottom p{color:var(--gray);font-size:0.82rem}
+  .social-links{display:flex;gap:1rem}
+  .social-link{width:34px;height:34px;border:1px solid rgba(255,255,255,0.12);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--gray);text-decoration:none;font-size:0.8rem;transition:all 0.2s}.social-link:hover{border-color:var(--cyan);color:var(--cyan)}
+  @media(max-width:900px){.nav-links,.nav-cta{display:none}.hamburger{display:flex}.featured-card{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:600px){.footer-grid{grid-template-columns:1fr}.cta-banner{padding:2.5rem}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="logo">Tech<span>Nova</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li><li><a href="team.html">Team</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li><li><a href="industries.html">Industries</a></li>
+    <li><a href="clients.html">Clients</a></li><li><a href="blog.html" class="active">Blog</a></li>
+    <li><a href="careers.html">Careers</a></li><li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Get Started</a>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-tag">Insights & Resources</div>
+  <h1>The TechNova <span>Blog</span></h1>
+  <p>Expert insights on software development, cloud, AI, and the future of technology — written by our team.</p>
+  <div class="breadcrumb"><a href="index.html">Home</a> <span>›</span> <span>Blog</span></div>
+</div>
+
+<section style="padding-top:2rem">
+  <div class="section-tag" style="text-align:center">Featured Article</div>
+  <div class="featured-card">
+    <div class="featured-thumb">🤖</div>
+    <div class="featured-info">
+      <span class="blog-cat">AI & Automation</span>
+      <h2>How AI is Transforming Software Development in 2025</h2>
+      <p>From AI-assisted code generation to automated testing and deployment — we explore how artificial intelligence is reshaping every stage of the software development lifecycle.</p>
+      <div class="blog-meta">
+        <div class="meta-author"><div class="mini-avatar">PS</div><span class="meta-name">Priya Mehta</span></div>
+        <span class="meta-sep">·</span>
+        <span class="meta-date">April 18, 2025</span>
+        <span class="meta-sep">·</span>
+        <span class="meta-date">8 min read</span>
+      </div>
+      <a href="#" class="read-more">Read Full Article →</a>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:2rem">
+  <div style="text-align:center">
+    <div class="filter-wrap">
+      <button class="filter-btn active">All Posts</button>
+      <button class="filter-btn">Web Dev</button>
+      <button class="filter-btn">AI & ML</button>
+      <button class="filter-btn">Cloud</button>
+      <button class="filter-btn">Mobile</button>
+      <button class="filter-btn">Career</button>
+    </div>
+  </div>
+  <div class="blog-grid">
+    <div class="blog-card"><div class="blog-thumb bt1">☁️</div><div class="blog-content"><span class="blog-cat">Cloud</span><h3>AWS vs Azure vs GCP: Choosing the Right Cloud in 2025</h3><p>A practical comparison of the three major cloud providers — costs, features, and when to choose each one.</p><div class="blog-footer"><span class="blog-date">Apr 10, 2025 · 6 min</span><a href="#" class="blog-read">Read →</a></div></div></div>
+    <div class="blog-card"><div class="blog-thumb bt2">⚛️</div><div class="blog-content"><span class="blog-cat">Web Dev</span><h3>React 19: What's New and What It Means for Developers</h3><p>A deep dive into React 19's new features — Server Components, Actions, and the new compiler explained simply.</p><div class="blog-footer"><span class="blog-date">Apr 5, 2025 · 7 min</span><a href="#" class="blog-read">Read →</a></div></div></div>
+    <div class="blog-card"><div class="blog-thumb bt3">🔒</div><div class="blog-content"><span class="blog-cat">Security</span><h3>10 API Security Best Practices Every Developer Must Know</h3><p>From JWT authentication to rate limiting — the essential security practices for building safe REST APIs.</p><div class="blog-footer"><span class="blog-date">Mar 28, 2025 · 5 min</span><a href="#" class="blog-read">Read →</a></div></div></div>
+    <div class="blog-card"><div class="blog-thumb bt4">📱</div><div class="blog-content"><span class="blog-cat">Mobile</span><h3>React Native vs Flutter in 2025: Which Should You Choose?</h3><p>An honest comparison of the two leading cross-platform frameworks — performance, ecosystem, and hiring market.</p><div class="blog-footer"><span class="blog-date">Mar 20, 2025 · 8 min</span><a href="#" class="blog-read">Read →</a></div></div></div>
+    <div class="blog-card"><div class="blog-thumb bt5">🗄️</div><div class="blog-content"><span class="blog-cat">Backend</span><h3>PostgreSQL vs MongoDB: When to Use Which Database</h3><p>SQL vs NoSQL is not a simple choice. Here's a practical guide to picking the right database for your project.</p><div class="blog-footer"><span class="blog-date">Mar 12, 2025 · 6 min</span><a href="#" class="blog-read">Read →</a></div></div></div>
+    <div class="blog-card"><div class="blog-thumb bt6">🚀</div><div class="blog-content"><span class="blog-cat">Career</span><h3>How to Get Your First Developer Job in India in 2025</h3><p>A practical roadmap for freshers — what to learn, what to build, and where to apply for your first tech role.</p><div class="blog-footer"><span class="blog-date">Mar 5, 2025 · 10 min</span><a href="#" class="blog-read">Read →</a></div></div></div>
+  </div>
+</section>
+
+<section style="background:rgba(255,255,255,0.02);padding:5rem 5%">
+  <div class="newsletter">
+    <h3>Stay in the Loop 📬</h3>
+    <p>Get our latest articles, tutorials, and tech insights delivered to your inbox every week. No spam, ever.</p>
+    <div class="newsletter-form">
+      <input type="email" class="newsletter-input" placeholder="Enter your email address"/>
+      <button class="btn-sub">Subscribe</button>
+    </div>
+  </div>
+</section>
+
+<section style="padding:0 5% 5rem">
+  <div class="cta-banner">
+    <div class="cta-text"><h2>Want Us to Write About a Topic?</h2><p>Have a tech question or topic you'd like us to cover? Let us know.</p></div>
+    <a href="contact.html" class="btn-white">Suggest a Topic →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><a href="index.html" class="logo">Tech<span>Nova</span></a><p>Delivering innovative technology solutions that help businesses grow, scale, and succeed in the digital age.</p></div>
+    <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="team.html">Our Team</a></li><li><a href="careers.html">Careers</a></li><li><a href="blog.html">Blog</a></li></ul></div>
+    <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">Web Development</a></li><li><a href="services.html">Mobile Apps</a></li><li><a href="services.html">Cloud Solutions</a></li><li><a href="services.html">AI & Automation</a></li></ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul><li><a href="contact.html">Contact Us</a></li><li><a href="mailto:info@technova.com">info@technova.com</a></li><li><a href="tel:+911234567890">+91 12345 67890</a></li><li><a href="#">Ranchi, Jharkhand</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 TechNova Solutions. All rights reserved.</p><div class="social-links"><a href="#" class="social-link">in</a><a href="#" class="social-link">tw</a><a href="#" class="social-link">gh</a><a href="#" class="social-link">fb</a></div></div>
+</footer>
+<script>document.querySelectorAll('.filter-btn').forEach(btn=>{btn.addEventListener('click',function(){document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));this.classList.add('active')})})</script>
+</body>
+</html>

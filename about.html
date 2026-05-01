@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>About Us – TechNova Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #0A0F2C;
+    --blue: #1557FF;
+    --cyan: #00D4FF;
+    --light: #F4F6FF;
+    --white: #ffffff;
+    --gray: #8892A4;
+    --card-bg: #111638;
+  }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--navy); color: var(--white); overflow-x: hidden; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 5%;
+    background: rgba(10,15,44,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.4rem; color: var(--white); text-decoration: none; }
+  .logo span { color: var(--cyan); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--cyan); }
+  .nav-cta { background: var(--blue); color: var(--white); padding: 0.55rem 1.4rem; border-radius: 6px; text-decoration: none; font-size: 0.88rem; font-weight: 600; transition: background 0.2s; }
+  .nav-cta:hover { background: var(--cyan); color: var(--navy); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 2px; background: var(--white); border-radius: 2px; }
+
+  /* ── PAGE HERO ── */
+  .page-hero {
+    padding: 10rem 5% 5rem;
+    position: relative; overflow: hidden;
+    text-align: center;
+  }
+  .page-hero::before {
+    content: '';
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(21,87,255,0.18) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .page-hero-tag { font-size: 0.78rem; color: var(--cyan); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; margin-bottom: 1rem; }
+  .page-hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 800; margin-bottom: 1.2rem; position: relative; }
+  .page-hero h1 span { color: var(--cyan); }
+  .page-hero p { color: var(--gray); font-size: 1rem; max-width: 560px; margin: 0 auto; line-height: 1.7; position: relative; }
+  .breadcrumb { display: flex; justify-content: center; gap: 0.5rem; font-size: 0.82rem; color: var(--gray); margin-top: 1.5rem; position: relative; }
+  .breadcrumb a { color: var(--cyan); text-decoration: none; }
+
+  /* ── SECTIONS ── */
+  section { padding: 5rem 5%; }
+  .section-tag { font-size: 0.78rem; color: var(--cyan); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; margin-bottom: 1rem; }
+  .section-title { font-family: 'Syne', sans-serif; font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800; line-height: 1.2; margin-bottom: 1rem; }
+  .section-sub { color: var(--gray); font-size: 1rem; line-height: 1.7; max-width: 520px; }
+
+  /* ── STORY ── */
+  .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .story-image {
+    background: var(--card-bg); border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.07);
+    overflow: hidden; position: relative; min-height: 420px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .story-image-inner {
+    text-align: center; padding: 3rem;
+  }
+  .story-big-num { font-family: 'Syne', sans-serif; font-size: 7rem; font-weight: 800; color: rgba(21,87,255,0.15); line-height: 1; }
+  .story-image-badge {
+    position: absolute; bottom: 2rem; left: 2rem; right: 2rem;
+    background: rgba(21,87,255,0.2); border: 1px solid rgba(21,87,255,0.3);
+    border-radius: 12px; padding: 1.2rem;
+    display: flex; gap: 1rem; align-items: center;
+  }
+  .badge-icon { font-size: 1.8rem; }
+  .badge-text h4 { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; }
+  .badge-text p { font-size: 0.8rem; color: var(--gray); }
+  .story-content p { color: var(--gray); font-size: 0.95rem; line-height: 1.8; margin-bottom: 1.2rem; }
+  .story-highlight {
+    background: rgba(0,212,255,0.08); border-left: 3px solid var(--cyan);
+    padding: 1.2rem 1.5rem; border-radius: 0 10px 10px 0;
+    margin: 1.5rem 0;
+  }
+  .story-highlight p { color: rgba(255,255,255,0.85); font-style: italic; margin: 0; }
+
+  /* ── MISSION VISION ── */
+  .mv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .mv-card {
+    background: var(--card-bg); border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px; padding: 2.5rem;
+    position: relative; overflow: hidden;
+  }
+  .mv-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  }
+  .mv-card.mission::before { background: linear-gradient(90deg, var(--blue), var(--cyan)); }
+  .mv-card.vision::before { background: linear-gradient(90deg, var(--cyan), #8B5CF6); }
+  .mv-icon { font-size: 2.5rem; margin-bottom: 1.2rem; }
+  .mv-card h3 { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800; margin-bottom: 1rem; }
+  .mv-card p { color: var(--gray); font-size: 0.92rem; line-height: 1.7; }
+
+  /* ── VALUES ── */
+  .values-section { background: rgba(255,255,255,0.02); }
+  .values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .value-card {
+    background: var(--card-bg); border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 14px; padding: 2rem; text-align: center;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .value-card:hover { transform: translateY(-5px); border-color: rgba(0,212,255,0.3); }
+  .value-icon { font-size: 2.2rem; margin-bottom: 1rem; }
+  .value-card h4 { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.6rem; }
+  .value-card p { color: var(--gray); font-size: 0.85rem; line-height: 1.6; }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; margin-top: 3rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: 50%; top: 0; bottom: 0;
+    width: 2px; background: rgba(255,255,255,0.08); transform: translateX(-50%);
+  }
+  .timeline-item { display: flex; gap: 2rem; margin-bottom: 3rem; position: relative; }
+  .timeline-item:nth-child(even) { flex-direction: row-reverse; }
+  .timeline-content {
+    flex: 1; background: var(--card-bg); border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 14px; padding: 1.8rem;
+  }
+  .timeline-item:nth-child(odd) .timeline-content { margin-right: calc(50% + 2rem); }
+  .timeline-item:nth-child(even) .timeline-content { margin-left: calc(50% + 2rem); }
+  .timeline-dot {
+    position: absolute; left: 50%; top: 1.5rem; transform: translateX(-50%);
+    width: 16px; height: 16px; background: var(--blue); border-radius: 50%;
+    border: 3px solid var(--navy); z-index: 1;
+  }
+  .timeline-year { color: var(--cyan); font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; margin-bottom: 0.5rem; }
+  .timeline-content h4 { font-family: 'Syne', sans-serif; font-weight: 700; margin-bottom: 0.4rem; }
+  .timeline-content p { color: var(--gray); font-size: 0.88rem; line-height: 1.6; }
+
+  /* ── STATS ── */
+  .stats-strip {
+    background: linear-gradient(135deg, #0D1535 0%, #111638 100%);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 20px; padding: 3rem 5%;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 2rem; text-align: center;
+    margin: 0 5%;
+  }
+  .stat-item { border-right: 1px solid rgba(255,255,255,0.06); }
+  .stat-item:last-child { border-right: none; }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 2.4rem; font-weight: 800; color: var(--white); }
+  .stat-num span { color: var(--cyan); }
+  .stat-label { color: var(--gray); font-size: 0.82rem; margin-top: 0.3rem; }
+
+  /* ── CTA ── */
+  .cta-banner {
+    margin: 5rem 5% 0;
+    background: linear-gradient(135deg, var(--blue) 0%, #0A2A8A 100%);
+    border-radius: 20px; padding: 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 2rem; flex-wrap: wrap; position: relative; overflow: hidden;
+  }
+  .cta-banner::before { content: ''; position: absolute; right: -80px; top: -80px; width: 300px; height: 300px; background: rgba(0,212,255,0.15); border-radius: 50%; }
+  .cta-text h2 { font-family: 'Syne', sans-serif; font-size: 1.9rem; font-weight: 800; margin-bottom: 0.5rem; }
+  .cta-text p { color: rgba(255,255,255,0.75); font-size: 0.95rem; }
+  .btn-white { background: var(--white); color: var(--navy); padding: 0.9rem 2.2rem; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 0.95rem; transition: all 0.2s; position: relative; z-index: 1; white-space: nowrap; }
+  .btn-white:hover { background: var(--cyan); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer { background: #060B1F; padding: 4rem 5% 2rem; border-top: 1px solid rgba(255,255,255,0.06); margin-top: 5rem; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-brand p { color: var(--gray); font-size: 0.88rem; line-height: 1.7; margin-top: 1rem; max-width: 260px; }
+  .footer-col h4 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem; margin-bottom: 1.2rem; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+  .footer-col a { color: var(--gray); text-decoration: none; font-size: 0.87rem; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--cyan); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  .footer-bottom p { color: var(--gray); font-size: 0.82rem; }
+  .social-links { display: flex; gap: 1rem; }
+  .social-link { width: 34px; height: 34px; border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--gray); text-decoration: none; font-size: 0.8rem; transition: all 0.2s; }
+  .social-link:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  @media(max-width:900px) {
+    .story-grid, .mv-grid, .why-grid { grid-template-columns: 1fr; }
+    .stats-strip { grid-template-columns: 1fr 1fr; }
+    .timeline::before { left: 20px; }
+    .timeline-item, .timeline-item:nth-child(even) { flex-direction: column; }
+    .timeline-item:nth-child(odd) .timeline-content,
+    .timeline-item:nth-child(even) .timeline-content { margin: 0 0 0 3rem; }
+    .timeline-dot { left: 20px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+  }
+  @media(max-width:600px) {
+    .stats-strip { grid-template-columns: 1fr 1fr; margin: 0; border-radius: 0; }
+    .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 1.5rem; }
+    .cta-banner { padding: 2.5rem; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="logo">Tech<span>Nova</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="team.html">Team</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li>
+    <li><a href="industries.html">Industries</a></li>
+    <li><a href="clients.html">Clients</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="careers.html">Careers</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Get Started</a>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-tag">Who We Are</div>
+  <h1>Building the Future of <span>Technology</span></h1>
+  <p>We are a passionate team of developers, designers, and strategists committed to delivering digital solutions that make a real difference.</p>
+  <div class="breadcrumb"><a href="index.html">Home</a> <span>›</span> <span>About Us</span></div>
+</div>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stat-item"><div class="stat-num">8<span>+</span></div><div class="stat-label">Years in Business</div></div>
+  <div class="stat-item"><div class="stat-num">500<span>+</span></div><div class="stat-label">Projects Delivered</div></div>
+  <div class="stat-item"><div class="stat-num">200<span>+</span></div><div class="stat-label">Happy Clients</div></div>
+  <div class="stat-item"><div class="stat-num">50<span>+</span></div><div class="stat-label">Team Members</div></div>
+</div>
+
+<!-- OUR STORY -->
+<section>
+  <div class="story-grid">
+    <div class="story-image">
+      <div class="story-image-inner">
+        <div class="story-big-num">2016</div>
+        <p style="color: var(--gray); font-size: 0.9rem; margin-top: 0.5rem;">Founded in Ranchi, India</p>
+      </div>
+      <div class="story-image-badge">
+        <div class="badge-icon">🏆</div>
+        <div class="badge-text">
+          <h4>Award Winning Agency</h4>
+          <p>Best IT Company — Jharkhand Tech Awards 2023</p>
+        </div>
+      </div>
+    </div>
+    <div class="story-content">
+      <div class="section-tag">Our Story</div>
+      <h2 class="section-title">From a Small Team to a Global Force</h2>
+      <p>TechNova Solutions was founded in 2016 by a group of engineers who believed that great technology should be accessible to every business — not just the big ones.</p>
+      <p>What started as a 3-person web development studio in Ranchi has grown into a full-service digital agency with over 50 professionals serving clients across India, the Middle East, and Southeast Asia.</p>
+      <div class="story-highlight">
+        <p>"Our mission from day one has been simple: build technology that solves real problems and creates lasting value for the businesses we work with."</p>
+      </div>
+      <p>Today, TechNova is trusted by startups, SMEs, and enterprise organisations to deliver everything from custom web applications to complex cloud infrastructure and AI-powered automation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION & VISION -->
+<section style="background: rgba(255,255,255,0.02);">
+  <div style="text-align: center; margin-bottom: 3rem;">
+    <div class="section-tag">Our Purpose</div>
+    <h2 class="section-title">Mission & Vision</h2>
+  </div>
+  <div class="mv-grid">
+    <div class="mv-card mission">
+      <div class="mv-icon">🎯</div>
+      <h3>Our Mission</h3>
+      <p>To empower businesses of all sizes with innovative, reliable, and affordable technology solutions that accelerate growth, improve efficiency, and create competitive advantage in an increasingly digital world.</p>
+    </div>
+    <div class="mv-card vision">
+      <div class="mv-icon">🔭</div>
+      <h3>Our Vision</h3>
+      <p>To be the most trusted technology partner for businesses across Asia — recognised not just for the quality of our code, but for the depth of our partnerships and the measurable impact we create for every client.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values-section">
+  <div style="text-align: center; margin-bottom: 1rem;">
+    <div class="section-tag">What We Stand For</div>
+    <h2 class="section-title">Our Core Values</h2>
+  </div>
+  <div class="values-grid">
+    <div class="value-card">
+      <div class="value-icon">💡</div>
+      <h4>Innovation</h4>
+      <p>We constantly explore new technologies and approaches to deliver smarter, more effective solutions.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">🤝</div>
+      <h4>Integrity</h4>
+      <p>We are honest, transparent, and accountable in everything we do — with clients and with each other.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">⚡</div>
+      <h4>Excellence</h4>
+      <p>We hold ourselves to the highest standards of quality, from code to communication to delivery.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">🌱</div>
+      <h4>Growth</h4>
+      <p>We invest in our team's learning and our clients' success — growing together every step of the way.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">🎯</div>
+      <h4>Client Focus</h4>
+      <p>Every decision we make is guided by one question: what is best for our client's business?</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">🌍</div>
+      <h4>Inclusivity</h4>
+      <p>We celebrate diversity of thought, background, and perspective — it makes our work stronger.</p>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY TIMELINE -->
+<section>
+  <div style="text-align: center; margin-bottom: 1rem;">
+    <div class="section-tag">Our Journey</div>
+    <h2 class="section-title">Milestones That Define Us</h2>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-year">2016</div>
+        <h4>Founded in Ranchi</h4>
+        <p>TechNova was born with 3 co-founders and a shared dream to build world-class software from India.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-year">2018</div>
+        <h4>First 50 Clients</h4>
+        <p>Crossed 50 clients milestone and expanded our team to 15 developers across frontend and backend.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-year">2020</div>
+        <h4>Cloud & AI Division Launched</h4>
+        <p>Expanded service offerings to include cloud infrastructure and AI-powered automation solutions.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-year">2022</div>
+        <h4>International Expansion</h4>
+        <p>Began serving clients in UAE, Singapore, and UK. Team grew to 40+ professionals.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-year">2024</div>
+        <h4>500+ Projects Delivered</h4>
+        <p>Celebrated delivery of our 500th project and won the Jharkhand Best IT Company award.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-banner">
+  <div class="cta-text">
+    <h2>Want to Work With Us?</h2>
+    <p>Let's build something great together. Reach out and let's talk.</p>
+  </div>
+  <a href="contact.html" class="btn-white">Get In Touch →</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">Tech<span>Nova</span></a>
+      <p>Delivering innovative technology solutions that help businesses grow, scale, and succeed in the digital age.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="team.html">Our Team</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li><a href="blog.html">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="services.html">Web Development</a></li>
+        <li><a href="services.html">Mobile Apps</a></li>
+        <li><a href="services.html">Cloud Solutions</a></li>
+        <li><a href="services.html">AI & Automation</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="mailto:info@technova.com">info@technova.com</a></li>
+        <li><a href="tel:+911234567890">+91 12345 67890</a></li>
+        <li><a href="#">Ranchi, Jharkhand</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 TechNova Solutions. All rights reserved.</p>
+    <div class="social-links">
+      <a href="#" class="social-link">in</a>
+      <a href="#" class="social-link">tw</a>
+      <a href="#" class="social-link">gh</a>
+      <a href="#" class="social-link">fb</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

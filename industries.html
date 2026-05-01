@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Industries – TechNova Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root{--navy:#0A0F2C;--blue:#1557FF;--cyan:#00D4FF;--white:#ffffff;--gray:#8892A4;--card-bg:#111638}
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--white);overflow-x:hidden}
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 5%;background:rgba(10,15,44,0.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.06)}
+  .logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.4rem;color:var(--white);text-decoration:none}.logo span{color:var(--cyan)}
+  .nav-links{display:flex;gap:2rem;list-style:none}
+  .nav-links a{color:rgba(255,255,255,0.75);text-decoration:none;font-size:0.9rem;font-weight:500;transition:color 0.2s}
+  .nav-links a:hover,.nav-links a.active{color:var(--cyan)}
+  .nav-cta{background:var(--blue);color:var(--white);padding:0.55rem 1.4rem;border-radius:6px;text-decoration:none;font-size:0.88rem;font-weight:600}.nav-cta:hover{background:var(--cyan);color:var(--navy)}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}.hamburger span{width:24px;height:2px;background:var(--white);border-radius:2px}
+  .page-hero{padding:10rem 5% 5rem;text-align:center;position:relative;overflow:hidden}
+  .page-hero::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(21,87,255,0.18) 0%,transparent 70%);border-radius:50%}
+  .page-hero-tag{font-size:0.78rem;color:var(--cyan);letter-spacing:0.12em;text-transform:uppercase;font-weight:600;margin-bottom:1rem}
+  .page-hero h1{font-family:'Syne',sans-serif;font-size:clamp(2.2rem,4vw,3.2rem);font-weight:800;margin-bottom:1.2rem;position:relative}
+  .page-hero h1 span{color:var(--cyan)}
+  .page-hero p{color:var(--gray);font-size:1rem;max-width:560px;margin:0 auto;line-height:1.7;position:relative}
+  .breadcrumb{display:flex;justify-content:center;gap:0.5rem;font-size:0.82rem;color:var(--gray);margin-top:1.5rem;position:relative}
+  .breadcrumb a{color:var(--cyan);text-decoration:none}
+  section{padding:5rem 5%}
+  .section-tag{font-size:0.78rem;color:var(--cyan);letter-spacing:0.12em;text-transform:uppercase;font-weight:600;margin-bottom:1rem}
+  .section-title{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3vw,2.4rem);font-weight:800;line-height:1.2;margin-bottom:1rem}
+  .section-sub{color:var(--gray);font-size:1rem;line-height:1.7;max-width:560px;margin:0 auto}
+
+  .industries-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem;margin-top:3rem}
+  .industry-card{background:var(--card-bg);border:1px solid rgba(255,255,255,0.07);border-radius:18px;overflow:hidden;transition:transform 0.3s,border-color 0.3s;cursor:pointer}
+  .industry-card:hover{transform:translateY(-6px);border-color:rgba(0,212,255,0.3)}
+  .industry-header{padding:2rem 2rem 1.2rem;display:flex;align-items:center;gap:1rem}
+  .industry-icon{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0}
+  .ic1{background:rgba(21,87,255,0.2)}.ic2{background:rgba(16,185,129,0.2)}.ic3{background:rgba(139,92,246,0.2)}.ic4{background:rgba(245,158,11,0.2)}.ic5{background:rgba(239,68,68,0.2)}.ic6{background:rgba(0,212,255,0.2)}.ic7{background:rgba(236,72,153,0.2)}.ic8{background:rgba(99,102,241,0.2)}
+  .industry-header h3{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem}
+  .industry-body{padding:0 2rem 2rem}
+  .industry-body p{color:var(--gray);font-size:0.88rem;line-height:1.7;margin-bottom:1.2rem}
+  .industry-services{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.2rem}
+  .ind-tag{background:rgba(21,87,255,0.12);border:1px solid rgba(21,87,255,0.2);color:rgba(255,255,255,0.7);padding:0.25rem 0.7rem;border-radius:50px;font-size:0.75rem}
+  .industry-stat{display:flex;gap:2rem}
+  .istat-num{font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;color:var(--cyan)}
+  .istat-label{color:var(--gray);font-size:0.75rem;margin-top:0.1rem}
+
+  .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;margin-top:3rem}
+  .why-card{background:var(--card-bg);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:1.8rem;text-align:center}
+  .why-icon{font-size:2rem;margin-bottom:0.8rem}
+  .why-card h4{font-family:'Syne',sans-serif;font-weight:700;font-size:0.95rem;margin-bottom:0.5rem}
+  .why-card p{color:var(--gray);font-size:0.85rem;line-height:1.6}
+
+  .cta-banner{background:linear-gradient(135deg,var(--blue) 0%,#0A2A8A 100%);border-radius:20px;padding:4rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;position:relative;overflow:hidden}
+  .cta-banner::before{content:'';position:absolute;right:-80px;top:-80px;width:300px;height:300px;background:rgba(0,212,255,0.15);border-radius:50%}
+  .cta-text h2{font-family:'Syne',sans-serif;font-size:1.9rem;font-weight:800;margin-bottom:0.5rem}
+  .cta-text p{color:rgba(255,255,255,0.75);font-size:0.95rem}
+  .btn-white{background:var(--white);color:var(--navy);padding:0.9rem 2.2rem;border-radius:8px;text-decoration:none;font-weight:700;font-size:0.95rem;transition:all 0.2s;position:relative;z-index:1;white-space:nowrap}
+  .btn-white:hover{background:var(--cyan);transform:translateY(-2px)}
+  footer{background:#060B1F;padding:4rem 5% 2rem;border-top:1px solid rgba(255,255,255,0.06);margin-top:5rem}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+  .footer-brand p{color:var(--gray);font-size:0.88rem;line-height:1.7;margin-top:1rem;max-width:260px}
+  .footer-col h4{font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem;margin-bottom:1.2rem}
+  .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:0.7rem}
+  .footer-col a{color:var(--gray);text-decoration:none;font-size:0.87rem;transition:color 0.2s}.footer-col a:hover{color:var(--cyan)}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,0.06);padding-top:2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+  .footer-bottom p{color:var(--gray);font-size:0.82rem}
+  .social-links{display:flex;gap:1rem}
+  .social-link{width:34px;height:34px;border:1px solid rgba(255,255,255,0.12);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--gray);text-decoration:none;font-size:0.8rem;transition:all 0.2s}.social-link:hover{border-color:var(--cyan);color:var(--cyan)}
+  @media(max-width:900px){.nav-links,.nav-cta{display:none}.hamburger{display:flex}.footer-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:600px){.footer-grid{grid-template-columns:1fr}.cta-banner{padding:2.5rem}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="logo">Tech<span>Nova</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li><li><a href="team.html">Team</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li><li><a href="industries.html" class="active">Industries</a></li>
+    <li><a href="clients.html">Clients</a></li><li><a href="blog.html">Blog</a></li>
+    <li><a href="careers.html">Careers</a></li><li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Get Started</a>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-tag">Sectors We Serve</div>
+  <h1>Industry-Specific <span>Solutions</span></h1>
+  <p>Deep domain expertise across 15+ industries. We don't just write code — we understand your business.</p>
+  <div class="breadcrumb"><a href="index.html">Home</a> <span>›</span> <span>Industries</span></div>
+</div>
+
+<section>
+  <div style="text-align:center"><div class="section-tag">Our Verticals</div><h2 class="section-title">Industries We Serve</h2><p class="section-sub">From healthcare to fintech, we've built solutions that solve real problems across every major sector.</p></div>
+  <div class="industries-grid">
+    <div class="industry-card">
+      <div class="industry-header"><div class="industry-icon ic2">🏥</div><h3>Healthcare & MedTech</h3></div>
+      <div class="industry-body"><p>HIPAA-compliant digital health platforms, telemedicine solutions, patient management systems, and medical device software.</p>
+      <div class="industry-services"><span class="ind-tag">Telemedicine</span><span class="ind-tag">EHR Systems</span><span class="ind-tag">Lab Management</span><span class="ind-tag">Appointment Booking</span></div>
+      <div class="industry-stat"><div><div class="istat-num">20+</div><div class="istat-label">Health Projects</div></div><div><div class="istat-num">98%</div><div class="istat-label">Uptime SLA</div></div></div></div>
+    </div>
+    <div class="industry-card">
+      <div class="industry-header"><div class="industry-icon ic1">🏦</div><h3>FinTech & Banking</h3></div>
+      <div class="industry-body"><p>Secure banking platforms, payment gateways, investment dashboards, and AI-powered fraud detection systems.</p>
+      <div class="industry-services"><span class="ind-tag">Payment Gateway</span><span class="ind-tag">Lending Platforms</span><span class="ind-tag">KYC Automation</span><span class="ind-tag">Trading Apps</span></div>
+      <div class="industry-stat"><div><div class="istat-num">15+</div><div class="istat-label">FinTech Projects</div></div><div><div class="istat-num">PCI DSS</div><div class="istat-label">Compliant</div></div></div></div>
+    </div>
+    <div class="industry-card">
+      <div class="industry-header"><div class="industry-icon ic3">📚</div><h3>EdTech & E-Learning</h3></div>
+      <div class="industry-body"><p>Learning management systems, online examination platforms, live class tools, and student progress analytics.</p>
+      <div class="industry-services"><span class="ind-tag">LMS Platforms</span><span class="ind-tag">Live Classes</span><span class="ind-tag">Quiz Engine</span><span class="ind-tag">Certification</span></div>
+      <div class="industry-stat"><div><div class="istat-num">30+</div><div class="istat-label">EdTech Projects</div></div><div><div class="istat-num">1M+</div><div class="istat-label">Students Served</div></div></div></div>
+    </div>
+    <div class="industry-card">
+      <div class="industry-header"><div class="industry-icon ic4">🛒</div><h3>E-Commerce & Retail</h3></div>
+      <div class="industry-body"><p>Multi-vendor marketplaces, inventory management, personalised shopping experiences, and omnichannel retail solutions.</p>
+      <div class="industry-services"><span class="ind-tag">Marketplaces</span><span class="ind-tag">POS Systems</span><span class="ind-tag">Inventory Mgmt</span><span class="ind-tag">Loyalty Programs</span></div>
+      <div class="industry-stat"><div><div class="istat-num">50+</div><div class="istat-label">Retail Projects</div></div><div><div class="istat-num">₹500Cr+</div><div class="istat-label">GMV Processed</div></div></div></div>
+    </div>
+    <div class="industry-card">
+      <div class="industry-header"><div class="industry-icon ic5">🚚</div><h3>Logistics & Supply Chain</h3></div>
+      <div class="industry-body"><p>Fleet management, route optimisation, warehouse management systems, and real-time shipment tracking platforms.</p>
+      <div class="industry-services"><span class="ind-tag">Fleet Tracking</span><span class="ind-tag">WMS</span><span class="ind-tag">Route Optimisation</span><span class="ind-tag">Last Mile</span></div>
+      <div class="industry-stat"><div><div class="istat-num">25+</div><div class="istat-label">Logistics Projects</div></div><div><div class="istat-num">40%</div><div class="istat-label">Cost Reduction</div></div></div></div>
+    </div>
+    <div class="industry-card">
+      <div class="industry-header"><div class="industry-icon ic6">🏢</div><h3>Real Estate & PropTech</h3></div>
+      <div class="industry-body"><p>Property listing platforms, virtual tours, CRM systems for agents, and AI-powered property valuation tools.</p>
+      <div class="industry-services"><span class="ind-tag">Property Listings</span><span class="ind-tag">Virtual Tours</span><span class="ind-tag">Agent CRM</span><span class="ind-tag">Valuation AI</span></div>
+      <div class="industry-stat"><div><div class="istat-num">18+</div><div class="istat-label">PropTech Projects</div></div><div><div class="istat-num">3x</div><div class="istat-label">Lead Generation</div></div></div></div>
+    </div>
+    <div class="industry-card">
+      <div class="industry-header"><div class="industry-icon ic7">🍽️</div><h3>Food & Hospitality</h3></div>
+      <div class="industry-body"><p>Restaurant management systems, food delivery apps, hotel booking platforms, and table reservation solutions.</p>
+      <div class="industry-services"><span class="ind-tag">Food Delivery</span><span class="ind-tag">POS & Billing</span><span class="ind-tag">Hotel Booking</span><span class="ind-tag">Menu Management</span></div>
+      <div class="industry-stat"><div><div class="istat-num">22+</div><div class="istat-label">F&B Projects</div></div><div><div class="istat-num">60%</div><div class="istat-label">Order Increase</div></div></div></div>
+    </div>
+    <div class="industry-card">
+      <div class="industry-header"><div class="industry-icon ic8">🏭</div><h3>Manufacturing & IoT</h3></div>
+      <div class="industry-body"><p>Industry 4.0 solutions, IoT sensor dashboards, predictive maintenance systems, and smart factory automation.</p>
+      <div class="industry-services"><span class="ind-tag">IoT Dashboards</span><span class="ind-tag">Predictive Maintenance</span><span class="ind-tag">ERP Integration</span><span class="ind-tag">Quality Control</span></div>
+      <div class="industry-stat"><div><div class="istat-num">12+</div><div class="istat-label">MFG Projects</div></div><div><div class="istat-num">30%</div><div class="istat-label">Efficiency Gain</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:rgba(255,255,255,0.02);padding:5rem 5%">
+  <div style="text-align:center"><div class="section-tag">Why Choose Us</div><h2 class="section-title">Our Industry Advantage</h2></div>
+  <div class="why-grid">
+    <div class="why-card"><div class="why-icon">🎯</div><h4>Domain Expertise</h4><p>Our teams have worked within the industries they serve — we speak your language.</p></div>
+    <div class="why-card"><div class="why-icon">⚖️</div><h4>Compliance Ready</h4><p>We build with HIPAA, PCI DSS, GDPR, and industry-specific regulations built in from day one.</p></div>
+    <div class="why-card"><div class="why-icon">📊</div><h4>Proven Results</h4><p>Every engagement is measured against KPIs that matter to your specific industry.</p></div>
+    <div class="why-card"><div class="why-icon">🔄</div><h4>Scalable Architecture</h4><p>Solutions built to grow with your business — from 100 users to 10 million.</p></div>
+  </div>
+</section>
+
+<section style="padding:0 5% 5rem">
+  <div class="cta-banner">
+    <div class="cta-text"><h2>Don't See Your Industry?</h2><p>We work across all sectors. Get in touch and let's explore how we can help.</p></div>
+    <a href="contact.html" class="btn-white">Talk to an Expert →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><a href="index.html" class="logo">Tech<span>Nova</span></a><p>Delivering innovative technology solutions that help businesses grow, scale, and succeed in the digital age.</p></div>
+    <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="team.html">Our Team</a></li><li><a href="careers.html">Careers</a></li><li><a href="blog.html">Blog</a></li></ul></div>
+    <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">Web Development</a></li><li><a href="services.html">Mobile Apps</a></li><li><a href="services.html">Cloud Solutions</a></li><li><a href="services.html">AI & Automation</a></li></ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul><li><a href="contact.html">Contact Us</a></li><li><a href="mailto:info@technova.com">info@technova.com</a></li><li><a href="tel:+911234567890">+91 12345 67890</a></li><li><a href="#">Ranchi, Jharkhand</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 TechNova Solutions. All rights reserved.</p><div class="social-links"><a href="#" class="social-link">in</a><a href="#" class="social-link">tw</a><a href="#" class="social-link">gh</a><a href="#" class="social-link">fb</a></div></div>
+</footer>
+</body>
+</html>

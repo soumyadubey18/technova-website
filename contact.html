@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Contact Us – TechNova Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root{--navy:#0A0F2C;--blue:#1557FF;--cyan:#00D4FF;--white:#ffffff;--gray:#8892A4;--card-bg:#111638}
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+  body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--white);overflow-x:hidden}
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 5%;background:rgba(10,15,44,0.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.06)}
+  .logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.4rem;color:var(--white);text-decoration:none}.logo span{color:var(--cyan)}
+  .nav-links{display:flex;gap:2rem;list-style:none}
+  .nav-links a{color:rgba(255,255,255,0.75);text-decoration:none;font-size:0.9rem;font-weight:500;transition:color 0.2s}
+  .nav-links a:hover,.nav-links a.active{color:var(--cyan)}
+  .nav-cta{background:var(--blue);color:var(--white);padding:0.55rem 1.4rem;border-radius:6px;text-decoration:none;font-size:0.88rem;font-weight:600}.nav-cta:hover{background:var(--cyan);color:var(--navy)}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}.hamburger span{width:24px;height:2px;background:var(--white);border-radius:2px}
+  .page-hero{padding:10rem 5% 5rem;text-align:center;position:relative;overflow:hidden}
+  .page-hero::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(21,87,255,0.18) 0%,transparent 70%);border-radius:50%}
+  .page-hero-tag{font-size:0.78rem;color:var(--cyan);letter-spacing:0.12em;text-transform:uppercase;font-weight:600;margin-bottom:1rem}
+  .page-hero h1{font-family:'Syne',sans-serif;font-size:clamp(2.2rem,4vw,3.2rem);font-weight:800;margin-bottom:1.2rem;position:relative}
+  .page-hero h1 span{color:var(--cyan)}
+  .page-hero p{color:var(--gray);font-size:1rem;max-width:560px;margin:0 auto;line-height:1.7;position:relative}
+  .breadcrumb{display:flex;justify-content:center;gap:0.5rem;font-size:0.82rem;color:var(--gray);margin-top:1.5rem;position:relative}
+  .breadcrumb a{color:var(--cyan);text-decoration:none}
+  section{padding:5rem 5%}
+  .section-tag{font-size:0.78rem;color:var(--cyan);letter-spacing:0.12em;text-transform:uppercase;font-weight:600;margin-bottom:1rem}
+  .section-title{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3vw,2.4rem);font-weight:800;line-height:1.2;margin-bottom:1rem}
+
+  /* CONTACT GRID */
+  .contact-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:4rem;align-items:start}
+
+  /* INFO SIDE */
+  .contact-info h2{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;margin-bottom:1rem}
+  .contact-info p{color:var(--gray);font-size:0.95rem;line-height:1.7;margin-bottom:2rem}
+  .info-cards{display:flex;flex-direction:column;gap:1rem}
+  .info-card{background:var(--card-bg);border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:1.2rem 1.5rem;display:flex;align-items:center;gap:1rem;transition:border-color 0.2s}
+  .info-card:hover{border-color:rgba(0,212,255,0.3)}
+  .info-icon{width:44px;height:44px;border-radius:10px;background:rgba(21,87,255,0.15);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+  .info-label{font-size:0.75rem;color:var(--gray);margin-bottom:0.2rem}
+  .info-value{font-weight:500;font-size:0.92rem}
+  .info-value a{color:var(--white);text-decoration:none;transition:color 0.2s}.info-value a:hover{color:var(--cyan)}
+
+  /* SOCIAL ROW */
+  .social-row{display:flex;gap:0.8rem;margin-top:2rem}
+  .soc-btn{background:var(--card-bg);border:1px solid rgba(255,255,255,0.1);color:var(--gray);padding:0.6rem 1.2rem;border-radius:8px;text-decoration:none;font-size:0.82rem;font-weight:500;transition:all 0.2s;display:flex;align-items:center;gap:0.4rem}
+  .soc-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+
+  /* FORM SIDE */
+  .contact-form{background:var(--card-bg);border:1px solid rgba(255,255,255,0.07);border-radius:20px;padding:2.5rem}
+  .form-title{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;margin-bottom:0.4rem}
+  .form-sub{color:var(--gray);font-size:0.88rem;margin-bottom:2rem}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+  .form-group{margin-bottom:1rem}
+  .form-group label{display:block;font-size:0.82rem;font-weight:500;color:rgba(255,255,255,0.7);margin-bottom:0.4rem}
+  .form-group input,.form-group select,.form-group textarea{width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:var(--white);padding:0.85rem 1.1rem;border-radius:8px;font-size:0.9rem;font-family:'DM Sans',sans-serif;outline:none;transition:border-color 0.2s}
+  .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--cyan)}
+  .form-group input::placeholder,.form-group textarea::placeholder{color:var(--gray)}
+  .form-group select{cursor:pointer;appearance:none}
+  .form-group select option{background:var(--navy)}
+  .form-group textarea{resize:vertical;min-height:130px}
+  .form-check{display:flex;align-items:flex-start;gap:0.7rem;margin-bottom:1.5rem;cursor:pointer}
+  .form-check input{margin-top:3px;accent-color:var(--blue);width:16px;height:16px;flex-shrink:0}
+  .form-check span{color:var(--gray);font-size:0.82rem;line-height:1.5}
+  .form-check span a{color:var(--cyan);text-decoration:none}
+  .btn-submit{width:100%;background:var(--blue);color:var(--white);padding:1rem;border:none;border-radius:8px;font-size:1rem;font-weight:700;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;gap:0.5rem}
+  .btn-submit:hover{background:#0040dd;transform:translateY(-2px);box-shadow:0 8px 24px rgba(21,87,255,0.4)}
+  .success-msg{display:none;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.3);border-radius:10px;padding:1rem 1.5rem;text-align:center;color:#6EE7B7;font-size:0.9rem;margin-top:1rem}
+
+  /* MAP */
+  .map-section{background:var(--card-bg);border:1px solid rgba(255,255,255,0.07);border-radius:20px;overflow:hidden;margin-top:4rem}
+  .map-placeholder{height:300px;background:linear-gradient(135deg,rgba(21,87,255,0.1),rgba(0,212,255,0.05));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem}
+  .map-pin{font-size:3rem}
+  .map-address{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;text-align:center}
+  .map-address span{color:var(--gray);font-family:'DM Sans',sans-serif;font-weight:400;font-size:0.85rem;display:block;margin-top:0.3rem}
+  .map-link{background:var(--blue);color:var(--white);padding:0.6rem 1.5rem;border-radius:8px;text-decoration:none;font-size:0.85rem;font-weight:600;transition:background 0.2s}
+  .map-link:hover{background:var(--cyan);color:var(--navy)}
+
+  /* FAQ */
+  .faq-list{display:flex;flex-direction:column;gap:0.8rem;margin-top:3rem}
+  .faq-item{background:var(--card-bg);border:1px solid rgba(255,255,255,0.07);border-radius:12px;overflow:hidden}
+  .faq-q{padding:1.2rem 1.5rem;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:500;font-size:0.95rem;gap:1rem}
+  .faq-q:hover{color:var(--cyan)}
+  .faq-icon{color:var(--cyan);font-size:1.2rem;flex-shrink:0;transition:transform 0.3s}
+  .faq-a{padding:0 1.5rem;max-height:0;overflow:hidden;transition:max-height 0.3s,padding 0.3s}
+  .faq-a p{color:var(--gray);font-size:0.88rem;line-height:1.7;padding-bottom:1.2rem}
+  .faq-item.open .faq-icon{transform:rotate(45deg)}
+  .faq-item.open .faq-a{max-height:200px}
+
+  footer{background:#060B1F;padding:4rem 5% 2rem;border-top:1px solid rgba(255,255,255,0.06);margin-top:5rem}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+  .footer-brand p{color:var(--gray);font-size:0.88rem;line-height:1.7;margin-top:1rem;max-width:260px}
+  .footer-col h4{font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem;margin-bottom:1.2rem}
+  .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:0.7rem}
+  .footer-col a{color:var(--gray);text-decoration:none;font-size:0.87rem;transition:color 0.2s}.footer-col a:hover{color:var(--cyan)}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,0.06);padding-top:2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+  .footer-bottom p{color:var(--gray);font-size:0.82rem}
+  .social-links{display:flex;gap:1rem}
+  .social-link{width:34px;height:34px;border:1px solid rgba(255,255,255,0.12);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--gray);text-decoration:none;font-size:0.8rem;transition:all 0.2s}.social-link:hover{border-color:var(--cyan);color:var(--cyan)}
+  @media(max-width:900px){.nav-links,.nav-cta{display:none}.hamburger{display:flex}.contact-grid{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:600px){.footer-grid{grid-template-columns:1fr}.social-row{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="logo">Tech<span>Nova</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li><li><a href="team.html">Team</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li><li><a href="industries.html">Industries</a></li>
+    <li><a href="clients.html">Clients</a></li><li><a href="blog.html">Blog</a></li>
+    <li><a href="careers.html">Careers</a></li><li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Get Started</a>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-tag">Get In Touch</div>
+  <h1>Let's Build Something <span>Great Together</span></h1>
+  <p>Have a project in mind? We'd love to hear about it. Reach out and we'll get back to you within 24 hours.</p>
+  <div class="breadcrumb"><a href="index.html">Home</a> <span>›</span> <span>Contact Us</span></div>
+</div>
+
+<section>
+  <div class="contact-grid">
+    <!-- INFO -->
+    <div>
+      <div class="contact-info">
+        <h2>We'd Love to Hear From You</h2>
+        <p>Whether you have a project brief, a quick question, or just want to explore possibilities — our team is ready to help.</p>
+      </div>
+      <div class="info-cards">
+        <div class="info-card"><div class="info-icon">📧</div><div><div class="info-label">Email Us</div><div class="info-value"><a href="mailto:info@technova.com">info@technova.com</a></div></div></div>
+        <div class="info-card"><div class="info-icon">📞</div><div><div class="info-label">Call Us</div><div class="info-value"><a href="tel:+911234567890">+91 12345 67890</a></div></div></div>
+        <div class="info-card"><div class="info-icon">📍</div><div><div class="info-label">Visit Us</div><div class="info-value">TechNova HQ, Main Road, Ranchi, Jharkhand — 834001</div></div></div>
+        <div class="info-card"><div class="info-icon">🕐</div><div><div class="info-label">Office Hours</div><div class="info-value">Mon – Sat: 9:00 AM – 7:00 PM IST</div></div></div>
+      </div>
+      <div class="social-row">
+        <a href="#" class="soc-btn">in LinkedIn</a>
+        <a href="#" class="soc-btn">tw Twitter</a>
+        <a href="#" class="soc-btn">gh GitHub</a>
+        <a href="#" class="soc-btn">fb Facebook</a>
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <div class="contact-form">
+      <div class="form-title">Send Us a Message</div>
+      <div class="form-sub">Fill out the form below and we'll respond within 24 hours.</div>
+      <div class="form-row">
+        <div class="form-group"><label>First Name *</label><input type="text" placeholder="Soumya"/></div>
+        <div class="form-group"><label>Last Name *</label><input type="text" placeholder="Dubey"/></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Email Address *</label><input type="email" placeholder="soumya@example.com"/></div>
+        <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+91 98765 43210"/></div>
+      </div>
+      <div class="form-group"><label>Company / Organisation</label><input type="text" placeholder="Your company name"/></div>
+      <div class="form-group">
+        <label>Service Required *</label>
+        <select>
+          <option value="">Select a service...</option>
+          <option>Web Development</option>
+          <option>Mobile App Development</option>
+          <option>Cloud Solutions</option>
+          <option>AI & Automation</option>
+          <option>Cybersecurity</option>
+          <option>Data Analytics</option>
+          <option>UI/UX Design</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Project Budget</label>
+        <select>
+          <option value="">Select budget range...</option>
+          <option>Under ₹50,000</option>
+          <option>₹50,000 – ₹2,00,000</option>
+          <option>₹2,00,000 – ₹10,00,000</option>
+          <option>₹10,00,000+</option>
+          <option>Not sure yet</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Tell Us About Your Project *</label><textarea placeholder="Describe your project, goals, timeline, and any other details that would help us understand your needs..."></textarea></div>
+      <label class="form-check"><input type="checkbox"/><span>I agree to the <a href="#">Privacy Policy</a> and consent to TechNova contacting me about my enquiry.</span></label>
+      <button class="btn-submit" onclick="handleSubmit(event)">Send Message ✉️</button>
+      <div class="success-msg" id="successMsg">✅ Thank you! We've received your message and will get back to you within 24 hours.</div>
+    </div>
+  </div>
+
+  <!-- MAP -->
+  <div class="map-section">
+    <div class="map-placeholder">
+      <div class="map-pin">📍</div>
+      <div class="map-address">TechNova Solutions HQ<span>Main Road, Ranchi, Jharkhand — 834001, India</span></div>
+      <a href="https://maps.google.com" target="_blank" class="map-link">Open in Google Maps →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="background:rgba(255,255,255,0.02);padding:5rem 5%">
+  <div style="text-align:center;margin-bottom:1rem"><div class="section-tag">FAQ</div><h2 class="section-title">Frequently Asked Questions</h2></div>
+  <div class="faq-list" style="max-width:760px;margin:3rem auto 0">
+    <div class="faq-item"><div class="faq-q">How long does a typical project take?<span class="faq-icon">+</span></div><div class="faq-a"><p>It depends on the scope. A simple website takes 2–4 weeks. A complex web application can take 3–6 months. We'll give you a detailed timeline after our discovery call.</p></div></div>
+    <div class="faq-item"><div class="faq-q">Do you work with startups or only enterprises?<span class="faq-icon">+</span></div><div class="faq-a"><p>We work with everyone — from early-stage startups to large enterprises. Our pricing and process are flexible to fit different stages and budgets.</p></div></div>
+    <div class="faq-item"><div class="faq-q">What is your development process?<span class="faq-icon">+</span></div><div class="faq-a"><p>We follow an Agile approach with 2-week sprints, regular demos, and constant communication. You'll always know exactly what's being built and when.</p></div></div>
+    <div class="faq-item"><div class="faq-q">Do you offer post-launch support?<span class="faq-icon">+</span></div><div class="faq-a"><p>Yes! All projects include a warranty period, and we offer ongoing support and maintenance packages starting from ₹10,000/month.</p></div></div>
+    <div class="faq-item"><div class="faq-q">Can I see examples of your previous work?<span class="faq-icon">+</span></div><div class="faq-a"><p>Absolutely. Visit our Portfolio page to see case studies and live examples of projects we've delivered across different industries.</p></div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><a href="index.html" class="logo">Tech<span>Nova</span></a><p>Delivering innovative technology solutions that help businesses grow, scale, and succeed in the digital age.</p></div>
+    <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="team.html">Our Team</a></li><li><a href="careers.html">Careers</a></li><li><a href="blog.html">Blog</a></li></ul></div>
+    <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">Web Development</a></li><li><a href="services.html">Mobile Apps</a></li><li><a href="services.html">Cloud Solutions</a></li><li><a href="services.html">AI & Automation</a></li></ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul><li><a href="contact.html">Contact Us</a></li><li><a href="mailto:info@technova.com">info@technova.com</a></li><li><a href="tel:+911234567890">+91 12345 67890</a></li><li><a href="#">Ranchi, Jharkhand</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 TechNova Solutions. All rights reserved.</p><div class="social-links"><a href="#" class="social-link">in</a><a href="#" class="social-link">tw</a><a href="#" class="social-link">gh</a><a href="#" class="social-link">fb</a></div></div>
+</footer>
+
+<script>
+  function handleSubmit(e){
+    e.preventDefault();
+    const btn = document.querySelector('.btn-submit');
+    btn.textContent = 'Sending...';
+    btn.style.background = '#0040dd';
+    setTimeout(()=>{
+      btn.textContent = '✅ Message Sent!';
+      btn.style.background = '#10B981';
+      document.getElementById('successMsg').style.display = 'block';
+    }, 1500);
+  }
+  document.querySelectorAll('.faq-q').forEach(q=>{
+    q.addEventListener('click',()=>{
+      const item = q.parentElement;
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+      if(!wasOpen) item.classList.add('open');
+    });
+  });
+</script>
+</body>
+</html>
