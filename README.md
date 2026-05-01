@@ -2,6 +2,10 @@
 
 A modern company website for TechNova, showcasing our services, team, portfolio, and industry expertise.
 
+## Live Demo
+
+- https://soumyadubey18.github.io/technova-website/
+
 ## Features
 
 - **Home Page** - Welcome and introduction to TechNova
